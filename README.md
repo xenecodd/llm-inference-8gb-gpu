@@ -4,8 +4,9 @@ Running **Inkling 2 Mini** (a mixture-of-experts language model by Thinking Mach
 
 | | Default llama.cpp | This project |
 |---|---|---|
-| Writing speed (decode, short ctx) | 20.4 tokens/s | **51.6 tokens/s** |
-| Writing speed (decode, ~40K ctx) | — | **38.6 tokens/s** |
+| Writing speed (decode, `temp 0` bench) | 20.4 tokens/s | **51.6 tokens/s** |
+| Writing speed (decode, live ~4K ctx, `temp 0.6`) | — | **44-45 tokens/s** |
+| Writing speed (decode, live ~40K ctx, `temp 0.6`) | — | **38.6 tokens/s** |
 | Reading speed (prompt) | 274 tokens/s* | **734 tokens/s** |
 | Context length | 48K | **48K** (up to 64K) |
 | Free system RAM (16 GB PC) | ~1.5 GB (`mmap`) | **~6.9 GB** (`--load-mode none`) |

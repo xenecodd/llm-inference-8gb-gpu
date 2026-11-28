@@ -1,5 +1,5 @@
 @echo off
-rem Starts llama-server with the settings that gave 51.6 tokens/s (short ctx) / 38.6 tokens/s (40K ctx) on an RTX 4060 8 GB.
+rem Starts llama-server with the settings that gave 51.6 tok/s (temp 0 bench) / ~44-45 tok/s (live 4K ctx) / 38.6 tok/s (40K ctx) on an RTX 4060 8 GB.
 rem Usage: run-server.cmd <path to llama-server.exe> <path to the .gguf model>
 rem Then open http://127.0.0.1:8080 in a browser, or point any OpenAI-compatible client at it.
 if "%~2"=="" ( echo Usage: run-server.cmd ^<llama-server.exe^> ^<model.gguf^> & exit /b 1 )
