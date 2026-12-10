@@ -21,7 +21,8 @@ rem --load-mode none: avoids Windows mmap RAM bloat and keeps CPU experts in pin
 rem --cache-ram 2048: keeps up to 2 GB of past prompts in RAM for reuse (the 8 GB default ran out of memory on a 16 GB PC).
 rem For coding agents, add --reasoning-budget 2048: it closes the thinking block after 2048 tokens and stops long
 rem overthinking loops. Without a reasoning budget, -bs (sampling on the GPU) adds 0.5-1% decode speed.
-"%~1" -m "%~2" --jinja --host 127.0.0.1 --port 8080 ^
+rem --parallel 1: single slot avoids extra multi-sequence compute buffers on an 8 GB GPU.
+"%~1" -m "%~2" --jinja --host 127.0.0.1 --port 8080 --parallel 1 ^
   -ngl 99 --fit off -ot "blk\.([0-5]|1[8-9]|2[0-3])\.ffn_.*_exps\.=CPU" ^
   --ctx-size 49152 -ctk q4_0 -ctv q4_0 -fa on -ub 1024 ^
   --moe-cache-mib %MOE_CACHE% --moe-cache-cpu-share 0.95 --load-mode none ^
